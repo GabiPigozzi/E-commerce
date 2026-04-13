@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Produtos Ecommerce</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<header class="topo">
+
+    <div class="menu-esquerda">
+
+        <div class="menu-item">
+            <span>📦</span>
+            <p>Todos produtos</p>
+        </div>
+
+        <div class="menu-item">
+            <span>📦</span>
+            <p>Meus produtos</p>
+        </div>
+
+    </div>
+
+    <div class="menu-direita">
+
+        <button class="btn-produto">
+            Novo produto
+        </button>
+
+        <img
+                class="perfil"
+                src="https://i.postimg.cc/qBcVx7Fj/Captura-de-tela-2026-04-11-205659.png"
+                alt="perfil">
+
+    </div>
+
+</header>
+
+
+
+<main>
+
+    <h2 class="titulo">Meus produtos</h2>
+
+    <section class="produtos">
+
+        <div class="produto" th:each="item : ${produto}">
+
+            <img th:src="${item.img}">
+
+            <div class="info">
+
+                <div class="linha">
+                    <h3 th:text="${item.nomeProduto}"></h3>
+                    <span>R$ <span th:text="${item.preco}"></span></span>
+                </div>
+
+                <p th:text="${item.descricao}"></p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
